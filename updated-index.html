@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediChain AI - Healthcare Supply Chain Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<style>
+/* Simple style for minimized chat panel */
+.ai-chat-panel.minimized {
+    height: 40px !important;
+    overflow: hidden !important;
+    min-height: 0 !important;
+    max-height: 40px !important;
+    transition: height 0.2s;
+}
+.ai-chat-panel {
+    transition: height 0.2s;
+}
+.ai-chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+</style>
+
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Emergency SOS Button -->
+    <button class="sos-button" id="sosButton" aria-label="Emergency SOS">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>SOS</span>
+    </button>
+
+    <!-- AI Chat Widget -->
+    <div class="ai-chat-widget">
+        <button class="ai-chat-button" id="aiChatButton">
+            <i class="fas fa-robot"></i>
+            <span>AI Assistant</span>
+        </button>
+            <div class="ai-chat-panel hidden" id="aiChatPanel">
+                <div class="ai-chat-header">
+                    <h4>AI Healthcare Assistant</h4>
+                    <div class="ai-chat-header-actions">
+                        <button class="ai-chat-minimize" id="aiChatMinimize" title="Minimize" style="margin-right:8px;">
+                            <i class="fas fa-window-minimize"></i>
+                        </button>
+                         <button class="modal-close" id="aiChatClose">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    
+                    </div>
+                </div>
+                <div class="ai-chat-messages" id="aiChatMessages">
+                    <div class="ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI healthcare assistant. How can I help you today?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-chat-input">
+                    <input type="text" id="aiChatInput" placeholder="Ask me anything...">
+                    <button id="aiChatSend">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+    </div>
+
+    <!-- Landing Page -->
+    <div class="page" id="landingPage">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-heartbeat"></i>
+                        <h1>MediChain <span class="ai-badge">AI</span></h1>
+                    </div>
+                    <nav class="nav">
+                        <a href="#home">Home</a>
+                        <a href="about.html">About</a>
+                        <a href="contact.html">Contact</a>                        
+                        <a href="login.html">Login</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-background"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Next-Gen <span class="gradient-text">AI-Powered</span><br>
+                        Healthcare Supply Chain
+                    </h1>
+                    <p class="hero-subtitle">
+                        Revolutionizing healthcare access with intelligent supply chain optimization, 
+                        real-time availability tracking, and emergency response coordination.
+                    </p>
+                    
+                    <div class="hero-search">
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="heroSearch" placeholder="Search hospitals, doctors, medicines, or emergency services...">
+                            <button class="search-btn">
+                                <i class="fas fa-brain"></i>
+                                <span>AI Search</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="role-selection">
+            <div class="container">
+                <h3 style="text-align: center;">Choose Your Portal</h3>
+                <div class="role-cards">
+                    <div class="role-card" id="patientPortalBtn">
+                        <div class="role-icon">
+                            <i class="fas fa-user-injured"></i>
+                        </div>
+                        <h4>Patient Portal</h4>
+                        <p>Find hospitals, book appointments, emergency services</p>
+                        <div class="role-features">
+                            <span><i class="fas fa-hospital"></i> Hospital Finder</span>
+                            <span><i class="fas fa-ambulance"></i> Emergency Services</span>
+                            <span><i class="fas fa-pills"></i> Pharmacy Search</span>
+                        </div>
+                    </div>
+                    
+                    <div class="role-card" id="hospitalPortalBtn">
+                        <div class="role-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h4>Hospital Portal</h4>
+                        <p>Manage inventory, track supplies, coordinate resources</p>
+                        <div class="role-features">
+                            <span><i class="fas fa-bed"></i> Bed Management</span>
+                            <span><i class="fas fa-boxes"></i> Inventory Control</span>
+                            <span><i class="fas fa-truck"></i> Supply Chain</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Patient Portal -->
+    <div class="page hidden" id="patientPage">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo" id="backToLanding">
+                        <i class="fas fa-heartbeat"></i>
+                        <h2>MediChain <span class="ai-badge">AI</span></h2>
+                    </div>
+                    <div class="dashboard-header">
+                        <div class="user-info">
+                            <span class="welcome-text"> Profile </span>
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <div class="container">
+                <!-- Quick Actions -->
+                <div class="action-grid">
+                    <div class="action-card" id="findHospitalBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <h4>Find Hospital</h4>
+                        <p>Locate nearby hospitals with real-time bed availability</p>
+                    </div>
+                    
+                    <div class="action-card" id="bookAppointmentBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4>Book Appointment</h4>
+                        <p>Schedule appointments with available doctors</p>
+                    </div>
+                    
+                    <div class="action-card" id="bookAmbulanceBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <h4>Emergency Ambulance</h4>
+                        <p>Request immediate ambulance service</p>
+                    </div>
+                    
+                    <div class="action-card" id="findPharmacyBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h4>Find Pharmacy</h4>
+                        <p>Locate pharmacies with medicine availability</p>
+                    </div>
+                    
+                    <div class="action-card" id="emergencyContactsBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h4>Emergency Contacts</h4>
+                        <p>Quick access to emergency services</p>
+                    </div>
+                </div>
+
+                <!-- Hospital Search Section -->
+                <section id="hospitals-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-hospital"></i> Nearby Hospitals</h3>
+                        <div class="filter-controls">
+                            <select id="hospitalFilter">
+                                <option value="all">All Hospitals</option>
+                                <option value="distance">Nearest First</option>
+                                <option value="availability">Most Available</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="hospitals-grid" id="hospitalsGrid">
+                        <!-- Hospitals will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Doctors Section -->
+                <section>
+                    <div class="section-header">
+                        <h3><i class="fas fa-user-md"></i> Available Doctors</h3>
+                    </div>
+                    <div class="doctors-grid" id="doctorsGrid">
+                        <!-- Doctors will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Hospital Portal -->
+    <div class="page hidden" id="hospitalPage">
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo" id="backToLandingHospital">
+                        <i class="fas fa-heartbeat"></i>
+                        <h2>MediChain <span class="ai-badge">AI</span></h2>
+                    </div>
+                    <div class="dashboard-header">
+                        <div class="user-info">
+                            <span class="welcome-text">Hospital Dashboard</span>
+                            <div class="user-avatar">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <div class="container">
+                <!-- Dashboard Navigation -->
+                <div class="dashboard-nav">
+                    <button class="nav-btn active" data-dashboard="analytics">
+                        <i class="fas fa-chart-line"></i>
+                        Analytics Dashboard
+                    </button>
+                    <button class="nav-btn" data-dashboard="inventory">
+                        <i class="fas fa-boxes"></i>
+                        Medical Inventory
+                    </button>
+                    <button class="nav-btn" data-dashboard="delivery">
+                        <i class="fas fa-truck"></i>
+                        Delivery Status
+                    </button>
+                </div>
+
+                <!-- Analytics Dashboard -->
+                <div class="dashboard-content active" id="analyticsDashboard">
+                    <div class="dashboard-title">
+                        <h2>Medical Analytics Dashboard</h2>
+                        <p>KPI Metrics for healthcare supply management</p>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon delivery">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Delivery Timeliness</h4>
+                                <div class="kpi-value">92%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card">
+                            <div class="kpi-icon accuracy">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Order Accuracy</h4>
+                                <div class="kpi-value">95%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card">
+                            <div class="kpi-icon cost">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Cost per unit</h4>
+                                <div class="kpi-value">$52</div>
+                            </div>
+                        </div>
+                        
+                        <div class="kpi-card">
+                            <div class="kpi-icon rating">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h4>Overall Supplier Rating</h4>
+                                <div class="kpi-value">4.6 <div class="stars">★★★★★</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Grid -->
+                    <div class="charts-grid">
+                        <!-- Supplier Performance -->
+                        <div class="chart-card">
+                            <h3>Supplier Performance</h3>
+                            <div class="bar-chart" id="supplierChart">
+                                <div class="chart-bars">
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 65%"></div>
+                                        <div class="bar accuracy" style="height: 83%"></div>
+                                        <div class="bar cost" style="height: 76%"></div>
+                                        <span class="bar-label">A</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 63%"></div>
+                                        <div class="bar accuracy" style="height: 86%"></div>
+                                        <div class="bar cost" style="height: 75%"></div>
+                                        <span class="bar-label">B</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 75%"></div>
+                                        <div class="bar accuracy" style="height: 83%"></div>
+                                        <div class="bar cost" style="height: 78%"></div>
+                                        <span class="bar-label">C</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 78%"></div>
+                                        <div class="bar accuracy" style="height: 87%"></div>
+                                        <div class="bar cost" style="height: 82%"></div>
+                                        <span class="bar-label">D</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 68%"></div>
+                                        <div class="bar accuracy" style="height: 89%"></div>
+                                        <div class="bar cost" style="height: 76%"></div>
+                                        <span class="bar-label">E</span>
+                                    </div>
+                                    <div class="bar-group">
+                                        <div class="bar delivery" style="height: 76%"></div>
+                                        <div class="bar accuracy" style="height: 88%"></div>
+                                        <div class="bar cost" style="height: 79%"></div>
+                                        <span class="bar-label">F</span>
+                                    </div>
+                                </div>
+                                <div class="chart-legend">
+                                    <div class="legend-item">
+                                        <div class="legend-color delivery"></div>
+                                        <span>Delivery Timeliness</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color accuracy"></div>
+                                        <span>Order Accuracy</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <div class="legend-color cost"></div>
+                                        <span>Cost per Unit</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Analysis -->
+                        <div class="chart-card">
+                            <h3>Cost Analysis</h3>
+                            <div class="line-chart" id="costChart">
+                                <div class="chart-line">
+                                    <svg viewBox="0 0 300 120" class="line-svg">
+                                        <polyline points="10,80 30,75 50,70 70,72 90,65 110,68 130,67 150,85 170,82 190,78 210,75 230,77 250,72 270,65 290,62" 
+                                                 stroke="var(--color-primary)" stroke-width="3" fill="none"/>
+                                        <circle cx="10" cy="80" r="3" fill="var(--color-primary)"/>
+                                        <circle cx="50" cy="70" r="3" fill="var(--color-primary)"/>
+                                        <circle cx="110" cy="68" r="3" fill="var(--color-primary)"/>
+                                        <circle cx="170" cy="82" r="3" fill="var(--color-primary)"/>
+                                        <circle cx="230" cy="77" r="3" fill="var(--color-primary)"/>
+                                        <circle cx="290" cy="62" r="3" fill="var(--color-primary)"/>
+                                    </svg>
+                                </div>
+                                <div class="chart-labels">
+                                    <span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Jan</span>
+                                </div>
+                                <div class="chart-values">
+                                    <span>$35</span><span>$55</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cost Breakdown -->
+                    <div class="chart-card full-width">
+                        <h3>Cost Breakdown</h3>
+                        <div class="breakdown-container">
+                            <div class="pie-chart">
+                                <div class="pie-slice" style="--percentage: 60; --color: var(--color-primary)"></div>
+                                <div class="pie-slice" style="--percentage: 25; --color: var(--color-teal-300)"></div>
+                                <div class="pie-slice" style="--percentage: 15; --color: var(--color-teal-600)"></div>
+                                <div class="pie-center">
+                                    <span class="pie-label">60%</span>
+                                    <span class="pie-label">25%</span>
+                                    <span class="pie-label">15%</span>
+                                </div>
+                            </div>
+                            <div class="breakdown-bars">
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">A</span>
+                                    <div class="bar-fill" style="height: 60%"></div>
+                                    <span class="bar-value">$45</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">B</span>
+                                    <div class="bar-fill" style="height: 50%"></div>
+                                    <span class="bar-value">$38</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">C</span>
+                                    <div class="bar-fill" style="height: 45%"></div>
+                                    <span class="bar-value">$35</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">D</span>
+                                    <div class="bar-fill" style="height: 65%"></div>
+                                    <span class="bar-value">$48</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">E</span>
+                                    <div class="bar-fill" style="height: 50%"></div>
+                                    <span class="bar-value">$40</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">F</span>
+                                    <div class="bar-fill" style="height: 55%"></div>
+                                    <span class="bar-value">$42</span>
+                                </div>
+                                <div class="breakdown-bar">
+                                    <span class="bar-name">F</span>
+                                    <div class="bar-fill" style="height: 80%"></div>
+                                    <span class="bar-value">$60</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Inventory Dashboard -->
+                <div class="dashboard-content" id="inventoryDashboard">
+                    <div class="dashboard-title">
+                        <h2>Medical Inventory</h2>
+                    </div>
+
+                    <!-- Inventory Stats -->
+                    <div class="inventory-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">320</div>
+                            <div class="stat-label">Total Items</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">25</div>
+                            <div class="stat-label">Low Stock</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">14</div>
+                            <div class="stat-label">Out of Stock</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">3.4%</div>
+                            <div class="stat-label">Turnover</div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-grid">
+                        <!-- Supply Levels -->
+                        <div class="chart-card">
+                            <h3>Supply Levels</h3>
+                            <div class="supply-chart">
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 60%"></div>
+                                    <span>Gauze</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 50%"></div>
+                                    <span>Gloves</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 40%"></div>
+                                    <span>IV Kits</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 50%"></div>
+                                    <span>Syringes</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 70%"></div>
+                                    <span>Masks</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 55%"></div>
+                                    <span>Bandages</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 65%"></div>
+                                    <span>Bandages</span>
+                                </div>
+                                <div class="supply-bar">
+                                    <div class="supply-fill" style="height: 80%"></div>
+                                    <span>Bandages</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stock Alerts -->
+                        <div class="chart-card">
+                            <h3>Stock Alerts</h3>
+                            <div class="alerts-table">
+                                <div class="alert-item">
+                                    <span class="item-name">Sutures</span>
+                                    <span class="alert-status low-stock">Low Stock</span>
+                                    <span class="stock-count">8</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span class="item-name">Gloves</span>
+                                    <span class="alert-status low-stock">Low Stock</span>
+                                    <span class="stock-count">25</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span class="item-name">Catheters</span>
+                                    <span class="alert-status out-of-stock">Out of Stock</span>
+                                    <span class="stock-count">0</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span class="item-name">Masks</span>
+                                    <span class="alert-status out-of-stock">Out of Stock</span>
+                                    <span class="stock-count">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-bottom">
+                        <!-- Supply Trends -->
+                        <div class="chart-card">
+                            <h3>Supply Trends</h3>
+                            <div class="trend-chart">
+                                <svg viewBox="0 0 300 120" class="trend-svg">
+                                    <polyline points="20,100 60,70 100,60 140,50 180,30 220,40 260,35" 
+                                             stroke="var(--color-primary)" stroke-width="3" fill="none"/>
+                                    <circle cx="20" cy="100" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="60" cy="70" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="100" cy="60" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="140" cy="50" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="180" cy="30" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="220" cy="40" r="4" fill="var(--color-primary)"/>
+                                    <circle cx="260" cy="35" r="4" fill="var(--color-primary)"/>
+                                </svg>
+                                <div class="trend-labels">
+                                    <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stock Distribution -->
+                        <div class="chart-card">
+                            <h3>Stock Distribution</h3>
+                            <div class="distribution-pie">
+                                <div class="pie-chart-container">
+                                    <div class="pie-segment" style="--start: 0; --size: 42; --color: #4A90E2"></div>
+                                    <div class="pie-segment" style="--start: 42; --size: 20; --color: #7ED321"></div>
+                                    <div class="pie-segment" style="--start: 62; --size: 20; --color: #F5A623"></div>
+                                    <div class="pie-segment" style="--start: 82; --size: 18; --color: #BD10E0"></div>
+                                </div>
+                                <div class="pie-labels">
+                                    <div class="pie-label-item">
+                                        <div class="color-dot" style="background: #4A90E2"></div>
+                                        <span>42%</span>
+                                    </div>
+                                    <div class="pie-label-item">
+                                        <div class="color-dot" style="background: #7ED321"></div>
+                                        <span>20%</span>
+                                    </div>
+                                    <div class="pie-label-item">
+                                        <div class="color-dot" style="background: #F5A623"></div>
+                                        <span>20%</span>
+                                    </div>
+                                    <div class="pie-label-item">
+                                        <div class="color-dot" style="background: #BD10E0"></div>
+                                        <span>15%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Status Dashboard -->
+                <div class="dashboard-content" id="deliveryDashboard">
+                    <div class="dashboard-title">
+                        <h2>Delivery Status</h2>
+                    </div>
+
+                    <div class="delivery-grid">
+                        <!-- Map Section -->
+                        <div class="map-container">
+                            <div class="delivery-map">
+                                <div class="map-bg">
+                                    <div class="map-location chicago">
+                                        <i class="fas fa-box"></i>
+                                    </div>
+                                    <div class="map-location kansas">
+                                        <i class="fas fa-truck"></i>
+                                    </div>
+                                    <div class="delivery-route"></div>
+                                    <div class="state-label wisconsin">WISCONSIN</div>
+                                    <div class="state-label illinois">ILLINOIS</div>
+                                    <div class="city-label chicago">Chicago</div>
+                                    <div class="city-label detroit">Detroit</div>
+                                    <div class="city-label kansas">Kansas City</div>
+                                    <div class="city-label columbus">Columbus</div>
+                                    <div class="city-label washington">Washington</div>
+                                </div>
+                            </div>
+
+                            <!-- Shipment Progress -->
+                            <div class="shipment-progress">
+                                <h3>SHIPMENT PROGRESS</h3>
+                                <div class="progress-timeline">
+                                    <div class="timeline-item completed">
+                                        <div class="timeline-time">10:30 AM</div>
+                                        <div class="timeline-status">OUT FOR DELIVERY</div>
+                                    </div>
+                                    <div class="timeline-item active">
+                                        <div class="timeline-time">09:20 AM</div>
+                                        <div class="timeline-status">IN TRANSIT</div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-status">SHIPPED</div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-status">SHIPPED</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Status Cards -->
+                        <div class="status-cards">
+                            <div class="status-header">
+                                <h3>DELIVERY STATUS</h3>
+                            </div>
+                            
+                            <div class="status-grid">
+                                <div class="status-card in-transit">
+                                    <i class="fas fa-truck"></i>
+                                    <div class="status-label">IN TRANSIT</div>
+                                    <div class="status-count">3</div>
+                                </div>
+                                
+                                <div class="status-card delivered">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="status-label">DELIVERED</div>
+                                    <div class="status-count">5</div>
+                                </div>
+                                
+                                <div class="status-card delayed">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <div class="status-label">DELAYED</div>
+                                    <div class="status-count">1</div>
+                                </div>
+                            </div>
+
+                            <!-- Shipment Details -->
+                            <div class="shipment-details">
+                                <h3>SHIPMENT PROGRESS</h3>
+                                
+                                <div class="detail-card">
+                                    <div class="detail-label">ETA</div>
+                                    <div class="detail-value">
+                                        <div class="eta-date">Today</div>
+                                        <div class="eta-time">2:00 PM</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="detail-row">
+                                    <div class="detail-label">SHIPMENT ID</div>
+                                    <div class="detail-value">768553492</div>
+                                </div>
+                                
+                                <div class="detail-row">
+                                    <div class="detail-label">CONDITION</div>
+                                    <div class="detail-value condition-good">Good</div>
+                                </div>
+                                
+                                <div class="condition-icon">
+                                    <i class="fas fa-thermometer-half"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Original Management Tabs -->
+                <div class="management-tabs">
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" data-tab="beds">
+                            <i class="fas fa-bed"></i>
+                            <span>Bed Management</span>
+                        </button>
+                        <button class="tab-btn" data-tab="inventory">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Inventory</span>
+                        </button>
+                        <button class="tab-btn" data-tab="suppliers">
+                            <i class="fas fa-truck"></i>
+                            <span>Suppliers</span>
+                        </button>
+                        <button class="tab-btn" data-tab="organs">
+                            <i class="fas fa-heart"></i>
+                            <span>Organ Matching</span>
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="bedsTab">
+                        <div class="bed-management-grid" id="bedManagement">
+                            <!-- Bed management content will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="inventoryTab">
+                        <div class="inventory-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Category</th>
+                                        <th>Current Stock</th>
+                                        <th>Min Threshold</th>
+                                        <th>Supplier</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryTableBody">
+                                    <!-- Inventory items will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="suppliersTab">
+                        <div class="suppliers-grid" id="suppliersGrid">
+                            <!-- Suppliers will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="organsTab">
+                        <div class="organs-grid" id="organsGrid">
+                            <!-- Organ matches will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="emergencyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> Emergency Contacts</h3>
+                <button class="modal-close" id="closeEmergencyModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="emergency-contacts-grid" id="emergencyContactsGrid">
+                    <!-- Emergency contacts will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal hidden" id="appointmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-calendar-check"></i> Book Appointment</h3>
+                <button class="modal-close" id="closeAppointmentModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="appointment-form">
+                    <div class="form-group">
+                        <label class="form-label">Doctor</label>
+                        <select class="form-control" id="doctorSelect">
+                            <option>Select a doctor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" class="form-control" id="appointmentDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Time</label>
+                        <select class="form-control" id="appointmentTime">
+                            <option>9:00 AM</option>
+                            <option>10:00 AM</option>
+                            <option>11:00 AM</option>
+                            <option>2:00 PM</option>
+                            <option>3:00 PM</option>
+                            <option>4:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason for Visit</label>
+                        <textarea class="form-control" rows="3" placeholder="Describe your symptoms or reason for visit"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn--secondary" id="cancelAppointment">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Book Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+    // AI Chat Widget open/close/minimize logic
+    document.addEventListener('DOMContentLoaded', function() {
+        var aiChatButton = document.getElementById('aiChatButton');
+        var aiChatPanel = document.getElementById('aiChatPanel');
+        var aiChatClose = document.getElementById('aiChatClose');
+        var aiChatMinimize = document.getElementById('aiChatMinimize');
+        var minimized = false;
+
+        if (aiChatButton && aiChatPanel) {
+            aiChatButton.addEventListener('click', function() {
+                aiChatPanel.classList.remove('hidden');
+                aiChatPanel.classList.remove('minimized');
+                minimized = false;
+            });
+        }
+        if (aiChatClose && aiChatPanel) {
+            aiChatClose.addEventListener('click', function() {
+                aiChatPanel.classList.add('hidden');
+                aiChatPanel.classList.remove('minimized');
+                minimized = false;
+            });
+        }
+        if (aiChatMinimize && aiChatPanel) {
+            aiChatMinimize.addEventListener('click', function() {
+                if (!minimized) {
+                    aiChatPanel.classList.add('minimized');
+                    minimized = true;
+                } else {
+                    aiChatPanel.classList.remove('minimized');
+                    minimized = false;
+                }
+            });
+        }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-color-scheme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - MediChain AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>MediChain Admin</h1>
+                </div>
+                <nav class="nav">
+                    <a href="updated-index.html">Main Site</a>
+                    <a href="#" id="logoutBtn">Logout</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-title">
+                <h2>Inventory and Bed Management</h2>
+                <p>Add, remove, or update hospital resources.</p>
+            </div>
+
+            <!-- Message Box for feedback -->
+            <div id="message-box" class="p-4 rounded-lg text-center text-white font-medium my-4" style="display: none;"></div>
+
+
+            <!-- Hospital Bed Management -->
+            <section class="management-tabs">
+                <div class="tab-content active">
+                    <h3>Bed Availability Management</h3>
+                    <div id="beds-management-grid" class="bed-management-grid">
+                        <!-- Bed data will be loaded here -->
+                    </div>
+                    <div class="card__body">
+                        <h4>Update Bed Count</h4>
+                        <form id="update-beds-form" class="flex items-center gap-4">
+                            <select id="hospital-select-beds" class="form-control"></select>
+                            <input type="number" id="bed-count-input" placeholder="Available Beds" class="form-control" required>
+                            <button type="submit" class="btn btn--primary">Update</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Management -->
+            <section class="management-tabs mt-8">
+                <div class="tab-content active">
+                    <h3>Inventory Management</h3>
+                    <div class="inventory-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Current Stock</th>
+                                    <th>Min Threshold</th>
+                                    <th>Supplier</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body">
+                                <!-- Inventory data will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                     <div class="card__body">
+                        <h4>Add New Inventory Item</h4>
+                        <form id="add-inventory-form" class="grid grid-cols-2 gap-4">
+                            <input type="text" id="item-name" placeholder="Item Name" class="form-control" required>
+                            <input type="text" id="item-category" placeholder="Category" class="form-control" required>
+                            <input type="number" id="item-stock" placeholder="Current Stock" class="form-control" required>
+                            <input type="number" id="item-threshold" placeholder="Minimum Threshold" class="form-control" required>
+                            <input type="text" id="item-supplier" placeholder="Supplier" class="form-control" required>
+                            <button type="submit" class="btn btn--primary col-span-2">Add Item</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+    
+    <script src="admin.js"></script>
+</body>
+</html>
